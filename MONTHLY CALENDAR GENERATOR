@@ -1,0 +1,53 @@
+import calendar
+
+
+def display_calendar(year, month):
+    print(calendar.month(year, month))
+
+
+def main():
+    while True:
+        print("\n=== Python Calendar Generator ===")
+        print("1. View Monthly Calendar")
+        print("2. View Yearly Calendar")
+        print("3. Exit")
+
+        choice = input("Enter choice: ").strip()
+
+        if choice == "1":
+            try:
+                year = int(input("Enter year: "))
+                month = int(input("Enter month (1-12): "))
+
+                if not 1 <= year <= 9999 or not 1 <= month <= 12:
+                    print("Enter a valid year and month.")
+                    continue
+
+                display_calendar(year, month)
+
+            except ValueError:
+                print("Please enter whole numbers.")
+
+        elif choice == "2":
+            try:
+                year = int(input("Enter year: "))
+
+                if not 1 <= year <= 9999:
+                    print("Enter a year between 1 and 9999.")
+                    continue
+
+                print(calendar.calendar(year))
+
+            except ValueError:
+                print("Please enter a valid year.")
+
+        elif choice == "3":
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid choice.")
+
+
+if __name__ == "__main__":
+    main()
